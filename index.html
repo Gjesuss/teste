@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Descubra Santos | Curiosidades da Cidade</title>
+  
+  <!-- Fonte Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <!-- CSS Embutido -->
+  <style>
+    /* --- RESETS E VARIÁVEIS --- */
+    :root {
+      --primary: #0077b6;
+      --primary-dark: #023e8a;
+      --accent: #00b4d8;
+      --bg: #f8f9fa;
+      --card-bg: #ffffff;
+      --text: #2b2d42;
+      --text-muted: #6c757d;
+      --shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+      --radius: 16px;
+      --transition: all 0.3s ease;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* --- HERO SECTION --- */
+    .hero {
+      background: linear-gradient(135deg, rgba(2, 62, 138, 0.9), rgba(0, 180, 216, 0.8)), 
+                  url('https://images.unsplash.com/photo-1590001155093-a3c66ab0c3ff?auto=format&fit=crop&w=1350&q=80') center/cover no-repeat;
+      height: 60vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: #fff;
+      padding: 0 20px;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      letter-spacing: -1px;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      max-width: 600px;
+      opacity: 0.9;
+    }
+
+    /* --- CONTAINER PRINCIPAL --- */
+    .container {
+      max-width: 1200px;
+      margin: -50px auto 50px auto;
+      padding: 0 20px;
+      position: relative;
+      z-index: 10;
+    }
+
+    /* --- FILTROS --- */
+    .filter-container {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 30px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      background: #fff;
+      border: 2px solid transparent;
+      padding: 10px 20px;
+      border-radius: 30px;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--text-muted);
+      box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+      transition: var(--transition);
+    }
+
+    .filter-btn:hover, .filter-btn.active {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 6px 12px rgba(0, 119, 182, 0.3);
+    }
+
+    /* --- GRID DE CURIOSIDADES --- */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 25px;
+    }
+
+    /* --- CARDS --- */
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 30px;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 5px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.12);
+    }
+
+    .card-tag {
+      align-self: flex-start;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 20px;
+      background: rgba(0, 180, 216, 0.15);
+      color: var(--primary-dark);
+      margin-bottom: 15px;
+    }
+
+    .card-icon {
+      font-size: 2.5rem;
+      margin-bottom: 15px;
+    }
+
+    .card h3 {
+      font-size: 1.3rem;
+      margin-bottom: 10px;
+      color: var(--primary-dark);
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      flex-grow: 1;
+    }
+
+    /* --- FOOTER --- */
+    footer {
+      text-align: center;
+      padding: 30px;
+      background: var(--primary-dark);
+      color: #fff;
+      font-size: 0.9rem;
+    }
+
+    /* --- RESPONSIVIDADE --- */
+    @media (max-width: 768px) {
+      .hero h1 { font-size: 2.2rem; }
+      .hero p { font-size: 1rem; }
+      .container { margin-top: -30px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO SECTION -->
+  <header class="hero">
+    <h1>Santos, SP</h1>
+    <p>História, recordes mundiais e encantos da maior cidade do litoral paulista.</p>
+  </header>
+
+  <!-- CONTEÚDO PRINCIPAL -->
+  <main class="container">
+    
+    <!-- BOTOES DE FILTRO -->
+    <div class="filter-container">
+      <button class="filter-btn active" onclick="filterCards('todos')">Todas</button>
+      <button class="filter-btn" onclick="filterCards('recordes')">Recordes</button>
+      <button class="filter-btn" onclick="filterCards('historia')">História</button>
+      <button class="filter-btn" onclick="filterCards('arquitetura')">Arquitetura</button>
+    </div>
+
+    <!-- GRID DOS CARDS -->
+    <div class="grid" id="cards-container">
+      <!-- Injetado via JavaScript -->
+    </div>
+
+  </main>
+
+  <!-- RODAPÉ -->
+  <footer>
+    <p>Desenvolvido com 💙 | Curiosidades de Santos</p>
+  </footer>
+
+  <!-- JAVASCRIPT EMBUTIDO -->
+  <script>
+    // Dados das curiosidades (JSON)
+    const curiosidades = [
+      {
+        id: 1,
+        categoria: "recordes",
+        icone: "🌿",
+        titulo: "Maior Jardim Orla do Mundo",
+        descricao: "Santos está no Guinness Book! O jardim da praia possui 5.335 metros de extensão e mais de 1.700 árvores, sendo o maior jardim de orla do planeta."
+      },
+      {
+        id: 2,
+        categoria: "arquitetura",
+        icone: "🏢",
+        titulo: "Os Prédios Tortos",
+        descricao: "Devido ao solo argiloso e à fundação rasa usada no passado, mais de 60 prédios na orla são visivelmente inclinados, tornando-se uma marca registrada da paisagem."
+      },
+      {
+        id: 3,
+        categoria: "recordes",
+        icone: "🚢",
+        titulo: "Maior Porto da América Latina",
+        descricao: "O Porto de Santos é o principal responsável pelo escoamento das exportações e importações brasileiras, movimentando milhões de toneladas por ano."
+      },
+      {
+        id: 4,
+        categoria: "historia",
+        icone: "☕",
+        titulo: "Bolsa Oficial do Café",
+        descricao: "No centro histórico fica o imponente palácio que fixava as cotações do café no Brasil. Hoje abriga o Museu do Café, um dos pontos mais visitados da cidade."
+      },
+      {
+        id: 5,
+        categoria: "historia",
+        icone: "⚽",
+        titulo: "O Rei Pelé e o Peixe",
+        descricao: "Santos é a casa do Santos Futebol Clube, time que parou uma guerra nos anos 60 e consagrou Pelé, o maior jogador da história do futebol mundial."
+      },
+      {
+        id: 6,
+        categoria: "arquitetura",
+        icone: "🚃",
+        titulo: "Bonde Histórico",
+        descricao: "O Centro Histórico conta com uma linha de bondes originais dos séculos XIX e XX, importados da Escócia, Itália e Portugal, funcionando como museu vivo."
+      }
+    ];
+
+    // Função para renderizar os cards
+    function renderCards(lista) {
+      const container = document.getElementById('cards-container');
+      container.innerHTML = '';
+
+      lista.forEach(item => {
+        const cardHTML = `
+          <article class="card">
+            <span class="card-tag">${item.categoria}</span>
+            <div class="card-icon">${item.icone}</div>
+            <h3>${item.titulo}</h3>
+            <p>${item.descricao}</p>
+          </article>
+        `;
+        container.innerHTML += cardHTML;
+      });
+    }
+
+    // Função para filtrar por categoria
+    function filterCards(categoria) {
+      // Atualiza estado visual dos botões
+      const buttons = document.querySelectorAll('.filter-btn');
+      buttons.forEach(btn => btn.classList.remove('active'));
+      event.target.classList.add('active');
+
+      // Aplica o filtro
+      if (categoria === 'todos') {
+        renderCards(curiosidades);
+      } else {
+        const filtrados = curiosidades.filter(item => item.categoria === categoria);
+        renderCards(filtrados);
+      }
+    }
+
+    // Renderização inicial
+    document.addEventListener('DOMContentLoaded', () => {
+      renderCards(curiosidades);
+    });
+  </script>
+</body>
+</html>
